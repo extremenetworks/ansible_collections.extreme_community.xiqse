@@ -116,7 +116,7 @@ def run_module():
 
         if state == "gathered":
             if site:
-                module.exit_json(changed=False, msg="Site "+ site_path +" is exist.", site={
+                module.exit_json(changed=False, msg="Site "+ site_path +" exists.", site={
                     "location": site.get("location"),
                     "siteId": site.get("siteId")
                 })
@@ -149,7 +149,7 @@ def run_module():
                 if status == "SUCCESS":
                     module.exit_json(changed=True, msg="Site "+ site_path +"  deleted.", site=None)
                 else:
-                    raise Exception("Error during site deleting")
+                    raise Exception("Error during site deletion")
             else:
                 module.exit_json(changed=False, msg="Site "+ site_path +" not present.", site=None)
 
